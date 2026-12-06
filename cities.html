@@ -9,73 +9,54 @@
 </head>
 <body>
     <header>
-        <nav>
+    <a class="logo" href="index.html">NomadBase</a>
+    <nav>
             <a href="index.html">Головна</a>
             <a href="cities.html">Міста</a>
             <a href="finder.html">Підбір міста</a>
         </nav>
     </header>
-
+<aside>
+    <h2>Критерії вибору</h2>
+    <ul>
+        <li>Вартість життя</li>
+        <li>Безпека</li>
+        <li>Клімат</li>
+        <li>Швидкість інтернету</li>
+        <li>Якість життя</li>
+    </ul>
+</aside>
     <main>
         <h1>Каталог міст</h1>
 
         <section>
             <h2>Популярні напрямки</h2>
-
-            <article>
+<div class="city-grid">
+            <article class="city-card">
                 <h3>Лісабон, Португалія</h3>
                 <img src="images/lisbon.jpg" alt="Панорама Лісабона" width="300">
                 <p>Місто з теплим кліматом та розвиненою спільнотою віддалених працівників.</p>
+                <a class="card-button" href="finder.html">Обрати місто</a>
             </article>
 
-            <article>
+            <article class="city-card">
                 <h3>Бангкок, Таїланд</h3>
                 <img src="images/bangkok.jpg" alt="Хмарочоси Бангкока" width="300">
                 <p>Великий мегаполіс із тропічним кліматом та різноманітними розвагами.</p>
+                <a class="card-button" href="finder.html">Обрати місто</a>
             </article>
 
-            <article>
+            <article class="city-card">
                 <h3>Краків, Польща</h3>
                 <img src="images/krakow.jpg" alt="Ринкова площа Кракова" width="300">
                 <p>Європейське місто з історичною архітектурою та розвиненою інфраструктурою.</p>
+                <a class="card-button" href="finder.html">Обрати місто</a>
             </article>
+
+            </div>
         </section>
 
-        <section>
-            <h2>Порівняння міст</h2>
 
-            <table>
-                <caption>Демонстраційні показники міст</caption>
-                <thead>
-                    <tr>
-                        <th scope="col">Місто</th>
-                        <th scope="col">Вартість життя</th>
-                        <th scope="col">Інтернет</th>
-                        <th scope="col">Клімат</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <th scope="row">Лісабон</th>
-                        <td>$2100</td>
-                        <td>100 Мбіт/с</td>
-                        <td>Теплий</td>
-                    </tr>
-                    <tr>
-                        <th scope="row">Бангкок</th>
-                        <td>$1200</td>
-                        <td>150 Мбіт/с</td>
-                        <td>Тропічний</td>
-                    </tr>
-                    <tr>
-                        <th scope="row">Краків</th>
-                        <td>$1500</td>
-                        <td>200 Мбіт/с</td>
-                        <td>Помірний</td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
     </main>
 
     <footer>
