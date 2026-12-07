@@ -239,7 +239,9 @@ button:hover {
 
 /* Базова адаптивність */
 
-@media (max-width: 680px) {
+/* Адаптивність для планшетів */
+
+@media (max-width: 1023px) {
     body {
         grid-template-columns: 1fr;
         grid-template-rows: auto auto 1fr auto;
@@ -250,11 +252,47 @@ button:hover {
             "footer";
     }
 
-    header, nav {
-        flex-wrap: wrap;
-    }
-
     aside {
         margin: 0 var(--space-lg);
+    }
+
+    .city-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Адаптивність для смартфонів */
+
+@media (max-width: 600px) {
+    body {
+        gap: var(--space-lg);
+    }
+
+    header {
+        flex-direction: column;
+        padding: var(--space-lg);
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: var(--space-md);
+    }
+
+    main {
+        padding: var(--space-lg);
+    }
+
+    .city-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .city-card, form, fieldset {
+        padding: var(--space-lg);
+    }
+
+    button {
+        width: 100%;
+        margin-bottom: var(--space-sm);
     }
 }
