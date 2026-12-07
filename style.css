@@ -1,3 +1,5 @@
+/* Базові стилі */
+
 * {
     box-sizing: border-box;
 }
@@ -5,26 +7,11 @@
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background-color: #10151e;
-    color: #f1f5f9;
-    line-height: 1.6;
-}
+    font-size: var(--font-base);
+    line-height: var(--line-height);
+    background-color: var(--color-background);
+    color: var(--color-text);
 
-h1, h2, h3, p {
-    margin: 0 0 16px;
-}
-
-a {
-    color: #fb923c;
-    text-decoration: none;
-}
-
-img {
-    max-width: 100%;
-    height: auto;
-}
-
-body {
     display: grid;
     grid-template-areas:
         "header header"
@@ -33,155 +20,241 @@ body {
     grid-template-columns: 240px 1fr;
     grid-template-rows: auto 1fr auto;
     min-height: 100vh;
-    gap: 24px;
+    gap: var(--space-2xl);
 }
+
+h1, h2, h3, p {
+    margin: 0 0 var(--space-lg);
+}
+
+h1 {
+    font-size: var(--font-heading);
+}
+
+h2 {
+    font-size: var(--font-large);
+}
+
+h3 {
+    font-size: var(--font-medium);
+}
+
+p {
+    max-width: var(--text-width);
+}
+
+a {
+    color: var(--color-accent);
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Шапка та навігація */
 
 header {
     grid-area: header;
-    background-color: #1b2330;
-    padding: 20px 32px;
-}
-
-aside {
-    grid-area: sidebar;
-    background-color: #1b2330;
-    padding: 20px;
-    margin-left: 24px;
-    border-radius: 12px;
-}
-
-main {
-    grid-area: main;
-    padding: 24px;
-}
-
-footer {
-    grid-area: footer;
-    background-color: #1b2330;
-    padding: 20px;
-    text-align: center;
-}
-
-header {
+    background-color: var(--color-surface);
+    padding: var(--space-xl) var(--space-3xl);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 24px;
+    gap: var(--space-2xl);
+    box-shadow: var(--shadow-card);
 }
 
 .logo {
-    font-size: 26px;
+    font-size: var(--font-large);
     font-weight: bold;
-    color: #fb923c;
+    color: var(--color-accent);
 }
 
 nav {
     display: flex;
-    gap: 24px;
+    gap: var(--space-2xl);
 }
 
 nav a {
-    color: #f1f5f9;
+    color: var(--color-text);
 }
 
 nav a:hover {
-    color: #fb923c;
+    color: var(--color-accent);
 }
+
+/* Основний макет */
+
+aside {
+    grid-area: sidebar;
+    background-color: var(--color-surface);
+    padding: var(--space-xl);
+    margin-left: var(--space-2xl);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+}
+
+main {
+    grid-area: main;
+    padding: var(--space-2xl);
+    min-width: 0;
+}
+
+main > p {
+    color: var(--color-muted);
+}
+
+footer {
+    grid-area: footer;
+    background-color: var(--color-surface);
+    padding: var(--space-xl);
+    text-align: center;
+}
+
+footer p {
+    max-width: none;
+    margin: 0;
+    font-size: var(--font-small);
+    color: var(--color-muted);
+}
+
+/* Картки міст */
 
 .city-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 24px;
+    gap: var(--space-2xl);
 }
 
 .city-card {
-    background-color: #1b2330;
-    padding: 20px;
-    border-radius: 12px;
+    background-color: var(--color-surface);
+    padding: var(--space-xl);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: var(--space-md);
 }
 
 .city-card img {
     width: 100%;
     height: 180px;
     object-fit: cover;
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
 }
 
 .card-button {
     margin-top: auto;
-    background-color: #fb923c;
-    color: #10151e;
-    padding: 12px;
-    border-radius: 8px;
+    background-color: var(--color-button);
+    color: var(--color-button-text);
+    padding: var(--space-md);
+    border-radius: var(--radius-sm);
     text-align: center;
     font-weight: bold;
 }
 
 .card-button:hover {
-    background-color: #fdba74;
+    background-color: var(--color-button-hover);
 }
+
+/* Форма */
 
 form {
     max-width: 600px;
-    background-color: #1b2330;
-    padding: 24px;
-    border-radius: 12px;
+    background-color: var(--color-surface);
+    padding: var(--space-2xl);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
 }
 
 fieldset {
-    border: 1px solid #475569;
-    border-radius: 8px;
-    padding: 20px;
-    margin-bottom: 20px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: var(--space-xl);
+    margin-bottom: var(--space-xl);
+    min-width: 0;
 }
 
 legend {
     font-weight: bold;
-    color: #fb923c;
+    color: var(--color-accent);
 }
 
 label {
     display: block;
-    margin-bottom: 8px;
+    margin-bottom: var(--space-sm);
+}
+
+input[type="radio"] + label {
+    display: inline;
+}
+
+input[type="radio"] {
+    accent-color: var(--color-accent);
 }
 
 input:not([type="radio"]),
 select,
 textarea {
     width: 100%;
-    padding: 12px;
-    margin-bottom: 16px;
-    background-color: #10151e;
-    color: #f1f5f9;
-    border: 1px solid #475569;
-    border-radius: 8px;
+    padding: var(--space-md);
+    margin-bottom: var(--space-lg);
+    background-color: var(--color-background);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
     font: inherit;
 }
+
 input:focus,
 select:focus,
-textarea:focus {
-    outline: 2px solid #fb923c;
+textarea:focus,
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--color-accent);
 }
 
 input:user-invalid,
 select:user-invalid,
 textarea:user-invalid {
-    border-color: #ef4444;
+    border-color: var(--color-error);
 }
+
 button {
-    background-color: #fb923c;
-    color: #10151e;
+    background-color: var(--color-button);
+    color: var(--color-button-text);
     border: none;
-    border-radius: 8px;
-    padding: 12px 24px;
+    border-radius: var(--radius-sm);
+    padding: var(--space-md) var(--space-2xl);
     font: inherit;
     font-weight: bold;
     cursor: pointer;
 }
 
 button:hover {
-    background-color: #fdba74;
+    background-color: var(--color-button-hover);
+}
+
+/* Базова адаптивність */
+
+@media (max-width: 680px) {
+    body {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto 1fr auto;
+        grid-template-areas:
+            "header"
+            "sidebar"
+            "main"
+            "footer";
+    }
+
+    header, nav {
+        flex-wrap: wrap;
+    }
+
+    aside {
+        margin: 0 var(--space-lg);
+    }
 }

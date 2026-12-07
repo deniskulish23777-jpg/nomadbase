@@ -1,0 +1,47 @@
+:root {
+    /* Кольорова палітра */
+    --primary-100: hsl(217, 30%, 95%);
+    --primary-200: hsl(217, 30%, 80%);
+    --primary-300: hsl(217, 30%, 60%);
+    --primary-400: hsl(217, 30%, 40%);
+    --primary-500: hsl(217, 30%, 25%);
+    --primary-600: hsl(217, 30%, 15%);
+    --primary-700: hsl(217, 30%, 9%);
+
+    /* Кольори інтерфейсу */
+    --color-background: hsl(217, 30%, 96%);
+    --color-surface: hsl(0, 0%, 100%);
+    --color-text: var(--primary-700);
+    --color-muted: var(--primary-500);
+    --color-accent: hsl(25, 85%, 32%);
+    --color-button: hsl(25, 95%, 60%);
+    --color-button-hover: hsl(25, 95%, 70%);
+    --color-button-text: var(--primary-700);
+    --color-border: var(--primary-400);
+    --color-error: hsl(0, 75%, 40%);
+
+    /* Відступи */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 12px;
+    --space-lg: 16px;
+    --space-xl: 20px;
+    --space-2xl: 24px;
+    --space-3xl: 32px;
+
+    /* Радіуси */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+
+    /* Типографіка */
+    --font-small: 0.875rem;
+    --font-base: 1rem;
+    --font-medium: 1.25rem;
+    --font-large: 1.5rem;
+    --font-heading: clamp(1.5rem, 3vw, 2rem);
+    --line-height: 1.6;
+    --text-width: 70ch;
+
+    /* Тіні */
+    --shadow-card: 0 4px 12px hsl(217, 30%, 9%, 0.1);
+}
