@@ -48,7 +48,7 @@
 }
 
     @media (prefers-color-scheme: dark) {
-    :root {
+    :root:not([data-theme]){
         --color-background: var(--primary-700);
         --color-surface: var(--primary-600);
         --color-text: var(--primary-100);
@@ -58,4 +58,14 @@
         --color-error: hsl(0, 85%, 70%);
         --shadow-card: 0 4px 12px hsl(0, 0%, 0%, 0.3);
     }
+}
+:root[data-theme="dark"] {
+    --color-background: var(--primary-700);
+    --color-surface: var(--primary-600);
+    --color-text: var(--primary-100);
+    --color-muted: var(--primary-200);
+    --color-accent: hsl(25, 95%, 65%);
+    --color-border: var(--primary-300);
+    --color-error: hsl(0, 85%, 70%);
+    --shadow-card: 0 4px 12px hsl(0, 0%, 0%, 0.3);
 }

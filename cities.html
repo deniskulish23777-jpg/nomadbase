@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="tokens.css">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
     <header>
@@ -16,6 +17,7 @@
             <a href="index.html">Головна</a>
             <a href="cities.html">Міста</a>
             <a href="finder.html">Підбір міста</a>
+            <button id="theme-toggle" type="button">Змінити тему</button>
         </nav>
     </header>
 <aside>
@@ -33,28 +35,16 @@
 
         <section>
             <h2>Популярні напрямки</h2>
-<div class="city-grid">
-            <article class="city-card">
-                <h3>Лісабон, Португалія</h3>
-                <img src="images/lisbon.jpg" alt="Панорама Лісабона" width="300">
-                <p>Місто з теплим кліматом та розвиненою спільнотою віддалених працівників.</p>
-                <a class="card-button" href="finder.html">Обрати місто</a>
-            </article>
+    <label for="city-search">Пошук міста:</label>
+<input type="search" id="city-search" placeholder="Назва міста">
 
-            <article class="city-card">
-                <h3>Бангкок, Таїланд</h3>
-                <img src="images/bangkok.jpg" alt="Хмарочоси Бангкока" width="300">
-                <p>Великий мегаполіс із тропічним кліматом та різноманітними розвагами.</p>
-                <a class="card-button" href="finder.html">Обрати місто</a>
-            </article>
-
-            <article class="city-card">
-                <h3>Краків, Польща</h3>
-                <img src="images/krakow.jpg" alt="Ринкова площа Кракова" width="300">
-                <p>Європейське місто з історичною архітектурою та розвиненою інфраструктурою.</p>
-                <a class="card-button" href="finder.html">Обрати місто</a>
-            </article>
-
+<label for="region-filter">Регіон:</label>
+<select id="region-filter">
+    <option value="all">Усі регіони</option>
+    <option value="Європа">Європа</option>
+    <option value="Азія">Азія</option>
+</select>        
+<div class="city-grid" id="city-list">
             </div>
         </section>
 
@@ -64,5 +54,14 @@
     <footer>
         <p>NomadBase — 2026</p>
     </footer>
+<dialog id="city-modal">
+    <h2 id="modal-title"></h2>
+    <p id="modal-country"></p>
+    <p id="modal-region"></p>
+    <p id="modal-description"></p>
+
+    <button id="modal-close" type="button">Закрити</button>
+</dialog>
+
 </body>
 </html>
