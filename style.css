@@ -23,7 +23,10 @@ body {
     gap: var(--space-2xl);
 }
 
-h1, h2, h3, p {
+h1,
+h2,
+h3,
+p {
     margin: 0 0 var(--space-lg);
 }
 
@@ -287,7 +290,9 @@ button:hover {
         grid-template-columns: 1fr;
     }
 
-    .city-card, form, fieldset {
+    .city-card,
+    form,
+    fieldset {
         padding: var(--space-lg);
     }
 

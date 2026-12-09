@@ -1,97 +1,112 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uk">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Форма персонального підбору міста.">
-    <title>NomadBase — Підбір міста</title>
-    <link rel="stylesheet" href="tokens.css">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
-</head>
-<body>
-<header>
-    <a class="logo" href="index.html">NomadBase</a>
-    <nav>
-            <a href="index.html">Головна</a>
-            <a href="cities.html">Міста</a>
-            <a href="finder.html">Підбір міста</a>
-            <button id="theme-toggle" type="button">Змінити тему</button>
-        </nav>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="description" content="Форма персонального підбору міста." />
+        <title>NomadBase — Підбір міста</title>
+        <link rel="stylesheet" href="tokens.css" />
+        <link rel="stylesheet" href="style.css" />
+        <link rel="stylesheet" href="style.css" />
+        <script type="module" src="./src/script.ts"></script>
+    </head>
+    <body>
+        <header>
+            <a class="logo" href="index.html">NomadBase</a>
+            <nav>
+                <a href="index.html">Головна</a>
+                <a href="cities.html">Міста</a>
+                <a href="finder.html">Підбір міста</a>
+                <button id="theme-toggle" type="button">Змінити тему</button>
+            </nav>
         </header>
         <aside>
-    <h2>Критерії вибору</h2>
-    <ul>
-        <li>Вартість життя</li>
-        <li>Безпека</li>
-        <li>Клімат</li>
-        <li>Швидкість інтернету</li>
-        <li>Якість життя</li>
-    </ul>
-</aside>
-    <main>
-        <h1>Персональний підбір міста</h1>
-        <p>Заповніть форму, вказавши свої побажання.</p>
-        <p>Це навчальна форма. Дані не зберігаються. Не вводьте особисті дані.</p>
+            <h2>Критерії вибору</h2>
+            <ul>
+                <li>Вартість життя</li>
+                <li>Безпека</li>
+                <li>Клімат</li>
+                <li>Швидкість інтернету</li>
+                <li>Якість життя</li>
+            </ul>
+        </aside>
+        <main>
+            <h1>Персональний підбір міста</h1>
+            <p>Заповніть форму, вказавши свої побажання.</p>
+            <p>Це навчальна форма. Дані не зберігаються. Не вводьте особисті дані.</p>
 
-        <form action="finder.html" method="get">
-            <fieldset>
-                <legend>Основні параметри</legend>
+            <form action="finder.html" method="get">
+                <fieldset>
+                    <legend>Основні параметри</legend>
+
+                    <p>
+                        <label for="request">Назва запиту:</label>
+                        <input
+                            type="text"
+                            id="request"
+                            name="request"
+                            required
+                            minlength="3"
+                            maxlength="50"
+                        />
+                    </p>
+
+                    <p>
+                        <label for="budget">Місячний бюджет ($):</label>
+                        <input
+                            type="number"
+                            id="budget"
+                            name="budget"
+                            min="300"
+                            max="50000"
+                            required
+                        />
+                    </p>
+
+                    <p>
+                        <label for="region">Бажаний регіон:</label>
+                        <select id="region" name="region" required>
+                            <option value="">Оберіть регіон</option>
+                            <option value="europe">Європа</option>
+                            <option value="asia">Азія</option>
+                            <option value="america">Америка</option>
+                            <option value="any">Будь-який</option>
+                        </select>
+                    </p>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Бажаний клімат</legend>
+
+                    <input type="radio" id="warm" name="climate" value="warm" required />
+                    <label for="warm">Теплий</label>
+
+                    <input type="radio" id="moderate" name="climate" value="moderate" />
+                    <label for="moderate">Помірний</label>
+
+                    <input type="radio" id="cold" name="climate" value="cold" />
+                    <label for="cold">Холодний</label>
+                </fieldset>
 
                 <p>
-                    <label for="request">Назва запиту:</label>
-                    <input type="text" id="request" name="request"
-                           required minlength="3" maxlength="50">
+                    <label for="comment">Додаткові побажання:</label>
+                    <br />
+                    <textarea
+                        id="comment"
+                        name="comment"
+                        rows="4"
+                        cols="30"
+                        maxlength="500"
+                    ></textarea>
                 </p>
 
-                <p>
-                    <label for="budget">Місячний бюджет ($):</label>
-                    <input type="number" id="budget" name="budget"
-                           min="300" max="50000" required>
-                </p>
+                <button type="submit">Надіслати запит</button>
+                <button type="reset">Очистити форму</button>
+            </form>
+        </main>
 
-                <p>
-                    <label for="region">Бажаний регіон:</label>
-                    <select id="region" name="region" required>
-                        <option value="">Оберіть регіон</option>
-                        <option value="europe">Європа</option>
-                        <option value="asia">Азія</option>
-                        <option value="america">Америка</option>
-                        <option value="any">Будь-який</option>
-                    </select>
-                </p>
-
-            
-            </fieldset>
-
-            <fieldset>
-                <legend>Бажаний клімат</legend>
-
-                <input type="radio" id="warm" name="climate" value="warm" required>
-                <label for="warm">Теплий</label>
-
-                <input type="radio" id="moderate" name="climate" value="moderate">
-                <label for="moderate">Помірний</label>
-
-                <input type="radio" id="cold" name="climate" value="cold">
-                <label for="cold">Холодний</label>
-            </fieldset>
-
-            <p>
-                <label for="comment">Додаткові побажання:</label>
-                <br>
-                <textarea id="comment" name="comment"
-                          rows="4" cols="30" maxlength="500"></textarea>
-            </p>
-
-            <button type="submit">Надіслати запит</button>
-            <button type="reset">Очистити форму</button>
-        </form>
-    </main>
-
-    <footer>
-        <p>NomadBase — 2026</p>
-    </footer>
-</body>
+        <footer>
+            <p>NomadBase — 2026</p>
+        </footer>
+    </body>
 </html>
