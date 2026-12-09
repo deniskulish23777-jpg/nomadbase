@@ -301,3 +301,7 @@ button:hover {
         margin-bottom: var(--space-sm);
     }
 }
+
+#root {
+    display: contents;
+}

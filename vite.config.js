@@ -1,16 +1,7 @@
 import { defineConfig } from "vite";
-
-// Налаштування збірки трьох сторінок
+import react from "@vitejs/plugin-react";
 
 export default defineConfig({
     base: "./",
-    build: {
-        rollupOptions: {
-            input: {
-                main: "index.html",
-                cities: "cities.html",
-                finder: "finder.html"
-            }
-        }
-    }
+    plugins: [react()]
 });
